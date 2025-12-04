@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+{% load static %}
+
+ <style>
+        .square {
+            width: 50px;
+            height: 50px;
+            background-image: url('{% static "images/sun.jpg" %}');
+            background-size: cover;      /* Растянуть на весь квадрат */
+            background-position: center; /* Центрировать картинку */
+            border: 2px solid #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            margin: 20px;
+        }
+
+        .square img {
+            max-width: 50%;
+            max-height: 50%;
+            margin-bottom: 0px;
+        }
+
+        .square h3 {
+            margin: 0;
+            color: #333;
+        }
+
+         .weather-row {
+        display: flex;
+        flex-wrap: nowrap;
+        margin-bottom: 20px;
+        }
+
+        .square_2 {
+            width: 210px;
+            margin-right: 10px;
+        }
+
+    </style>
+
+<head>
+    <title>Погода на неделю</title>
+    <meta charset="utf-8" />
+</head>
+<body>
+
+    {% now "Y-m-d" as today %}
+    {% now "U" as timestamp %}  <!-- Unix timestamp -->
+
+    <h2>Новосибирск</h2>
+    <h2>{{datetime}} {{current_time}}</h2>
+
+    <div class="square">
+        <p>День {{ forloop.counter }}</p>
+        <p>{{ weather|floatformat }}°C</p>
+    </div>
+
+    <button onclick="location.href='http://127.0.0.1:8000'">
+            Назад
+    </button>
+</body>
+</html>
+
+
+
